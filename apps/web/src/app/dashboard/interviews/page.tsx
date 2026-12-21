@@ -28,7 +28,7 @@ const INTERVIEWS_TOUR: TourStep[] = [
     description:
       "Spin up an instant WebRTC video room with synced Monaco Code/SQL IDE, Whiteboard, or a multi-participant Group Discussion room.",
     howItWorks:
-      "Share the room URL directly with candidates—they join in-browser while interviewers get a private AI Co-Pilot, Resume, and Scorecard sidebar.",
+      "Share the room URL directly with candidates; they join in-browser while interviewers get a private AI Co-Pilot, Resume, and Scorecard sidebar.",
     placement: "bottom",
   },
   {
@@ -88,7 +88,7 @@ export default function InterviewsPage() {
     if (res.ok) {
       const { room } = await res.json();
       setShowNew(false);
-      notify("Live room created—joining now.");
+      notify("Live room created. Joining now.");
       router.push(type === "GD" ? `/gd/${room.id}` : `/interview/${room.id}`);
     }
   }
@@ -252,8 +252,8 @@ export default function InterviewsPage() {
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={
                     type === "GD"
-                      ? "Campus GD — Cohort B (2027)"
-                      : "Technical Round 1 — SQL & Systems"
+                      ? "Campus GD (Cohort B, 2027)"
+                      : "Technical Round 1 (SQL & Systems)"
                   }
                   className="mt-1 w-full rounded-md border border-[#E2E8F0] px-3 py-2 text-sm"
                 />

@@ -33,7 +33,7 @@ const OA_TOUR: TourStep[] = [
     description:
       "Your remaining time is synced with Candor's server heartbeat to prevent client clock drift or tampering.",
     howItWorks:
-      "If your Wi-Fi drops briefly, reconnect using the same link—your latest auto-saved code is restored automatically.",
+      "If your Wi-Fi drops briefly, reconnect using the same link; your latest auto-saved code is restored automatically.",
     placement: "bottom",
   },
   {
@@ -467,7 +467,7 @@ export default function TimedOaWorkspacePage() {
             <div className="p-4 text-center">
               <p className="text-[11px] text-[#64748B]">SQL Score</p>
               <p className="mt-1 text-2xl font-bold text-[#2563EB] tabular-nums">
-                {finalResult.sqlScore ?? "—"}%
+                {finalResult.sqlScore ?? "-"}%
               </p>
             </div>
             <div className="p-4 text-center">
@@ -586,7 +586,7 @@ export default function TimedOaWorkspacePage() {
                   }`}
                 >
                   Q{idx + 1}: {q.type === "CODE" ? "DSA" : q.type}
-                  {isActive ? " — Active" : ""}
+                  {isActive ? " (Active)" : ""}
                 </button>
               );
             })}

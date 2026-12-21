@@ -148,7 +148,7 @@ export default function DashboardOverviewPage() {
           <div className="min-w-0">
             <p className="text-xs text-[#64748B]">Workspace Overview</p>
             <h1 className="mt-0.5 truncate text-xl font-bold tracking-tight text-[#0F172A]">
-              {org?.name || "Candor"} — Hiring Drives
+              {org?.name || "Candor"} (Hiring Drives)
             </h1>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -221,7 +221,7 @@ export default function DashboardOverviewPage() {
           </Link>
         </div>
 
-        {/* Hiring Drives Table — strict min-w-0 & shrink-0 alignment regardless of record count */}
+        {/* Hiring Drives Table (strict min-w-0 & shrink-0 alignment regardless of record count) */}
         <div
           data-tour="overview-drives-list"
           className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"
@@ -337,7 +337,7 @@ export default function DashboardOverviewPage() {
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Backend & SQL Campus Drive — 2027"
+                  placeholder="Backend & SQL Campus Drive (2027)"
                   className="mt-1 w-full rounded-md border border-[#E2E8F0] px-3 py-2 text-sm"
                 />
               </div>

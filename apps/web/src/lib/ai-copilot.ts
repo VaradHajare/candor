@@ -7,7 +7,7 @@ export interface CopilotPrompt {
 
 /**
  * Generates sharp, live code-verification follow-up questions tailored to the candidate's
- * exact code or SQL query—making it virtually impossible to fake understanding via a second device.
+ * exact code or SQL query, making it virtually impossible to fake understanding via a second device.
  * Uses OpenAI/Gemini when configured, and falls back to a deterministic AST/code-pattern analyzer.
  */
 export async function generateVerificationPrompts(params: {
@@ -75,7 +75,7 @@ function analyzeCodeHeuristically(
         id: "sql-window",
         category: "SQL_OPTIMIZATION",
         question:
-          "Why did you choose DENSE_RANK() vs RANK() or ROW_NUMBER() here—how does each behave on salary ties?",
+          "Why did you choose DENSE_RANK() vs RANK() or ROW_NUMBER() here, and how does each behave on salary ties?",
         rationale: "Verifies real understanding of window-function tie semantics.",
       });
     }
@@ -116,7 +116,7 @@ function analyzeCodeHeuristically(
       id: "heap-vs-sort",
       category: "COMPLEXITY",
       question:
-        "Why did you use a min-heap instead of sorting or Quickselect—what happens to time complexity when k approaches n?",
+        "Why did you use a min-heap instead of sorting or Quickselect, and what happens to time complexity when k approaches n?",
       rationale: "Detects memorized heap solutions vs true O(n log k) mastery.",
     });
   }
@@ -147,7 +147,7 @@ function analyzeCodeHeuristically(
       id: "nested-loop",
       category: "COMPLEXITY",
       question:
-        "You have multiple loop constructs here—can you prove the tight Big-O time bound and whether it can be reduced to O(n)?",
+        "You have multiple loop constructs here. Can you prove the tight Big-O time bound and whether it can be reduced to O(n)?",
       rationale: "Checks whether the candidate understands amortized vs quadratic time.",
     });
   }

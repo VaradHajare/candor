@@ -96,7 +96,7 @@ const CANDIDATES_TOUR: TourStep[] = [
     target: "cand-filters",
     title: "Academic & Stage Filters",
     description:
-      "Instantly shortlist candidates by minimum CGPA, graduation cohort, 0 active backlogs, or pipeline stage—and export filtered shortlists to CSV.",
+      "Instantly shortlist candidates by minimum CGPA, graduation cohort, 0 active backlogs, or pipeline stage, and export filtered shortlists to CSV.",
     howItWorks:
       "Filtering runs server-side against multi-tenant candidate records with zero client lag even on large campus drives.",
     placement: "bottom",
@@ -107,7 +107,7 @@ const CANDIDATES_TOUR: TourStep[] = [
     description:
       "Click any candidate row to inspect their full academic profile, view their verified PDF resume, and check explainable Integrity dots.",
     howItWorks:
-      "Green dots (85–100) indicate natural coding sessions; amber dots highlight specific paste or tab-switch flags for human review—never blind auto-bans.",
+      "Green dots (85-100) indicate natural coding sessions; amber dots highlight specific paste or tab-switch flags for human review (never blind auto-bans).",
     placement: "right",
   },
   {
@@ -220,7 +220,7 @@ function RecruiterCandidatesInner() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         type: "TECH",
-        title: `Technical Interview — ${app.candidate.name}`,
+        title: `Technical Interview (${app.candidate.name})`,
         applicationId: app.id,
         jobId: payload?.activeJob?.id,
         activeLanguage: "python",
@@ -368,7 +368,7 @@ function RecruiterCandidatesInner() {
                   </select>
                 ) : (
                   <h1 className="truncate text-lg font-bold tracking-tight text-[#0F172A]">
-                    {payload?.activeJob?.title || "Campus SWE & Data Drive — 2027"}
+                    {payload?.activeJob?.title || "Campus SWE & Data Drive (2027)"}
                   </h1>
                 )}
                 <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#047857]">
@@ -412,7 +412,7 @@ function RecruiterCandidatesInner() {
           </div>
         </div>
 
-        {/* Flat Stripe-Style 4-Column Hairline KPI Strip — aligned across all breakpoints */}
+        {/* Flat Stripe-Style 4-Column Hairline KPI Strip (aligned across all breakpoints) */}
         <div
           data-tour="cand-kpis"
           className="grid shrink-0 grid-cols-2 border-b border-[#E2E8F0] bg-white lg:grid-cols-4"
@@ -528,7 +528,7 @@ function RecruiterCandidatesInner() {
           </div>
         </div>
 
-        {/* Fixed-Height Independent-Scroll Split Workspace — Adding 100+ rows NEVER shifts inspector or columns! */}
+        {/* Fixed-Height Independent-Scroll Split Workspace (Adding 100+ rows NEVER shifts inspector or columns!) */}
         <div className="grid min-h-0 flex-1 grid-cols-1 lg:h-[calc(100vh-244px)] lg:min-h-[540px] lg:grid-cols-12">
           {/* Left: Fixed-Column Candidate Table with Sticky Header & Independent Scroll */}
           <div
@@ -586,7 +586,7 @@ function RecruiterCandidatesInner() {
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-3 py-3 font-mono-code text-[12.5px] font-medium text-[#0F172A] tabular-nums">
-                        {app.candidate.cgpa?.toFixed(2) ?? "—"}
+                        {app.candidate.cgpa?.toFixed(2) ?? "-"}
                       </td>
                       <td className="whitespace-nowrap px-3 py-3">
                         {app.candidate.resumeStorageKey ? (
@@ -688,7 +688,7 @@ function RecruiterCandidatesInner() {
                         <div className="p-3">
                           <p className="text-[11px] text-[#64748B]">CGPA</p>
                           <p className="mt-0.5 text-sm font-bold text-[#0F172A] tabular-nums">
-                            {selected.candidate.cgpa?.toFixed(2) ?? "—"}
+                            {selected.candidate.cgpa?.toFixed(2) ?? "-"}
                           </p>
                         </div>
                         <div className="p-3">
@@ -696,7 +696,7 @@ function RecruiterCandidatesInner() {
                           <p className="mt-0.5 text-sm font-bold text-[#0F172A] tabular-nums">
                             {selected.candidate.twelfthPct
                               ? `${selected.candidate.twelfthPct}%`
-                              : "—"}
+                              : "-"}
                           </p>
                         </div>
                         <div className="p-3">

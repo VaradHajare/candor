@@ -47,7 +47,7 @@ export function WebRtcVideoPanel({
         localVideoRef.current.srcObject = media;
       }
     } catch {
-      setMediaNotice("Camera unavailable — using audio-only studio avatar");
+      setMediaNotice("Camera unavailable (using audio-only studio avatar)");
       setCamOn(false);
     }
   }

@@ -267,7 +267,7 @@ export default function AssessmentsPage() {
                         </div>
                         <div className="flex shrink-0 items-center gap-4 whitespace-nowrap tabular-nums">
                           <span className="w-16 text-right text-[#475569]">
-                            <strong>{att.score ?? "—"}%</strong>
+                            <strong>{att.score ?? "-"}%</strong>
                           </span>
                           <span className="w-20 text-right text-[#475569]">
                             Int: <strong>{att.integrityScore}</strong>
@@ -302,7 +302,7 @@ export default function AssessmentsPage() {
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Data Engineering OA — SQL + Python"
+                    placeholder="Data Engineering OA (SQL + Python)"
                     className="mt-1 w-full rounded-md border border-[#E2E8F0] px-3 py-2 text-sm"
                   />
                 </div>

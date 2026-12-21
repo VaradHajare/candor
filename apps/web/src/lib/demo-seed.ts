@@ -348,11 +348,19 @@ export async function seedDemoWorkspace(
     where: {
       orgId_slug: { orgId: org.id, slug: DEMO_JOB_SLUG },
     },
-    update: reset ? { status: "ACTIVE", assessmentId: assessment.id } : {},
+    update: reset
+      ? {
+          title: "Campus SWE & Data Drive (2027)",
+          status: "ACTIVE",
+          assessmentId: assessment.id,
+        }
+      : {
+          title: "Campus SWE & Data Drive (2027)",
+        },
     create: {
       orgId: org.id,
       slug: DEMO_JOB_SLUG,
-      title: "Campus SWE & Data Drive — 2027",
+      title: "Campus SWE & Data Drive (2027)",
       department: "Engineering & Data",
       location: "Remote / Hybrid",
       description:
@@ -392,14 +400,14 @@ export async function seedDemoWorkspace(
       };
     } else {
       const pdfBuf = buildSamplePdfBuffer([
-        `${c.name} — Curriculum Vitae`,
+        `${c.name} (Curriculum Vitae)`,
         `Email: ${c.email}  |  Phone: ${c.phone}`,
         `Education: ${c.degree} in ${c.branch}, ${c.college} (Class of ${c.gradYear})`,
         `Academic Record: CGPA ${c.cgpa.toFixed(2)}  |  12th: ${c.twelfthPct}%  |  10th: ${c.tenthPct}%  |  Backlogs: ${c.activeBacklogs}`,
         `Core Skills: ${c.skills.join(", ")}`,
         `Projects:`,
-        `1. Distributed Query Engine — Built columnar SQL planner & B-Tree index in ${c.skills[0]}.`,
-        `2. Realtime Telemetry Pipeline — Processed 40k events/sec with sub-30ms p99 latency.`,
+        `1. Distributed Query Engine: Built columnar SQL planner & B-Tree index in ${c.skills[0]}.`,
+        `2. Realtime Telemetry Pipeline: Processed 40k events/sec with sub-30ms p99 latency.`,
         `GitHub: ${c.githubUrl}`,
         `LinkedIn: ${c.linkedinUrl}`,
       ]);
@@ -599,6 +607,7 @@ export async function seedDemoWorkspace(
       where: { id: "demo-tech-round-2" },
       update: reset
         ? {
+            title: "Technical Round 2 (Aarav Sharma, SWE 2027)",
             applicationId: aaravAppId,
             jobId: job.id,
             status: "LIVE",
@@ -606,14 +615,16 @@ export async function seedDemoWorkspace(
             activeLanguage: "python",
             activeQuestionId: qDsa.id,
           }
-        : {},
+        : {
+            title: "Technical Round 2 (Aarav Sharma, SWE 2027)",
+          },
       create: {
         id: "demo-tech-round-2",
         orgId: org.id,
         applicationId: aaravAppId,
         jobId: job.id,
         type: "TECH",
-        title: "Technical Round 2 — Aarav Sharma (SWE 2027)",
+        title: "Technical Round 2 (Aarav Sharma, SWE 2027)",
         activeMode: "CODE",
         activeLanguage: "python",
         activeQuestionId: qDsa.id,
@@ -626,13 +637,21 @@ export async function seedDemoWorkspace(
 
   await prisma.interviewRoom.upsert({
     where: { id: "demo-gd-cohort-a" },
-    update: reset ? { jobId: job.id, status: "LIVE" } : {},
+    update: reset
+      ? {
+          title: "Campus Group Discussion (Cohort A, 2027)",
+          jobId: job.id,
+          status: "LIVE",
+        }
+      : {
+          title: "Campus Group Discussion (Cohort A, 2027)",
+        },
     create: {
       id: "demo-gd-cohort-a",
       orgId: org.id,
       jobId: job.id,
       type: "GD",
-      title: "Campus Group Discussion — Cohort A (2027)",
+      title: "Campus Group Discussion (Cohort A, 2027)",
       topic:
         "Should AI coding assistants be permitted during university exams and software engineering interviews?",
       participantsJson: JSON.stringify([

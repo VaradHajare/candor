@@ -25,7 +25,7 @@ if (directPostgres) {
   execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env: buildEnv });
 } else {
   console.warn(
-    "[candor] STORAGE_DATABASE_URL not set at build time — skipping db push & demo seed."
+    "[candor] STORAGE_DATABASE_URL not set at build time (skipping db push & demo seed)."
   );
 }
 

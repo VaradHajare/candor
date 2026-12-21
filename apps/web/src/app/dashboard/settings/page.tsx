@@ -213,7 +213,7 @@ export default function EnterpriseSettingsPage() {
           </div>
         </section>
 
-        {/* Team RBAC + ATS Webhooks — balanced height cards with scrollable lists */}
+        {/* Team RBAC + ATS Webhooks (balanced height cards with scrollable lists) */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <section className="flex flex-col justify-between rounded-lg border border-[#E2E8F0] bg-white p-5">
             <div>
@@ -472,7 +472,7 @@ export default function EnterpriseSettingsPage() {
           </form>
         </section>
 
-        {/* Immutable Audit Log — bounded scrollable list */}
+        {/* Immutable Audit Log (bounded scrollable list) */}
         <section
           data-tour="set-audit"
           className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white"

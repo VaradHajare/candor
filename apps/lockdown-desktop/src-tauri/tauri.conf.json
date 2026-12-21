@@ -6,7 +6,7 @@
   "app": {
     "windows": [
       {
-        "title": "Candor Lockdown — Verified Assessment Session",
+        "title": "Candor Lockdown (Verified Assessment Session)",
         "fullscreen": true,
         "alwaysOnTop": true,
         "decorations": false,

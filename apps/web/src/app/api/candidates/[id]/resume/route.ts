@@ -5,7 +5,7 @@ import { buildSamplePdfBuffer, readTenantResume } from "@/lib/storage";
 
 /**
  * Tenant-scoped authenticated resume viewer/downloader.
- * Prevents cross-tenant PII leaks—resumes are stored in private Vercel Blob
+ * Prevents cross-tenant PII leaks; resumes are stored in private Vercel Blob
  * (or private disk in local dev) and never exposed on public URLs.
  */
 export async function GET(
@@ -40,7 +40,7 @@ export async function GET(
       // Fallback for legacy/unmigrated records: regenerate PDF summary from academic profile
       const skills = JSON.parse(candidate.skillsJson || "[]") as string[];
       fileBuffer = buildSamplePdfBuffer([
-        `${candidate.name} — Candidate Resume`,
+        `${candidate.name} (Candidate Resume)`,
         `Email: ${candidate.email}  |  Phone: ${candidate.phone || "N/A"}`,
         `Education: ${candidate.degree || "B.Tech"} in ${candidate.branch || "Engineering"}, ${candidate.college || "University"} (Class of ${candidate.gradYear || 2027})`,
         `Academics: CGPA ${candidate.cgpa?.toFixed(2) ?? "N/A"}  |  12th: ${candidate.twelfthPct ?? "N/A"}%  |  10th: ${candidate.tenthPct ?? "N/A"}%  |  Backlogs: ${candidate.activeBacklogs}`,

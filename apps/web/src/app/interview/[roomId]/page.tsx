@@ -40,7 +40,7 @@ const INTERVIEW_TOUR: TourStep[] = [
     description:
       "Toggle live camera, microphone, screen sharing, or load any DSA/SQL question from your Question Bank directly into the editor.",
     howItWorks:
-      "No Zoom or Google Meet tab needed—keeping candidate focus inside one monitored browser context.",
+      "No Zoom or Google Meet tab needed, keeping candidate focus inside one monitored browser context.",
     placement: "right",
   },
   {
@@ -58,7 +58,7 @@ const INTERVIEW_TOUR: TourStep[] = [
     description:
       "Completely hidden from the candidate. Access AI verification follow-up prompts, embedded PDF Resume, live Integrity feed, and structured Scorecard.",
     howItWorks:
-      "Click 'Analyze Live Code' anytime to generate sharp follow-up questions tailored to the candidate's exact implementation—catching second-screen fakers.",
+      "Click 'Analyze Live Code' anytime to generate sharp follow-up questions tailored to the candidate's exact implementation (catching second-screen fakers).",
     placement: "left",
   },
 ];
@@ -316,7 +316,7 @@ export default function LiveInterviewRoomPage() {
 
   function copyRoomLink() {
     navigator.clipboard.writeText(window.location.href);
-    notify("Interview room link copied—share with candidate.");
+    notify("Interview room link copied. Share with candidate.");
   }
 
   async function endInterview() {
@@ -690,7 +690,7 @@ export default function LiveInterviewRoomPage() {
               {/* Private Notice Banner */}
               <div className="flex items-center gap-1.5 rounded border border-amber-200 bg-amber-50/70 px-3 py-2 text-[11.5px] font-medium text-[#92400E]">
                 <Lock className="h-3.5 w-3.5 shrink-0" />
-                <span>Private — Hidden from candidate</span>
+                <span>Private (Hidden from candidate)</span>
               </div>
 
               {sideTab === "copilot" && (
@@ -704,7 +704,7 @@ export default function LiveInterviewRoomPage() {
                     <p className="mt-1 text-[11.5px] text-[#334155]">
                       {data.integrity.flagsCount === 0
                         ? "Clean Session · 0 Tab Switches · Natural Typing Cadence"
-                        : `${data.integrity.flagsCount} behavioral signals captured — inspect Integrity tab`}
+                        : `${data.integrity.flagsCount} behavioral signals captured (inspect Integrity tab)`}
                     </p>
                   </div>
 
@@ -757,7 +757,7 @@ export default function LiveInterviewRoomPage() {
                           {cand.college} · {cand.branch} · {cand.gradYear}
                         </p>
                         <p className="mt-1 font-mono-code text-[11px] text-[#0F172A]">
-                          CGPA: {cand.cgpa?.toFixed(2) ?? "—"} · Backlogs: {cand.activeBacklogs}
+                          CGPA: {cand.cgpa?.toFixed(2) ?? "-"} · Backlogs: {cand.activeBacklogs}
                         </p>
                       </div>
                       {cand.resumeStorageKey ? (

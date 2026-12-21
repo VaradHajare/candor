@@ -1,9 +1,9 @@
 <div align="center">
 
-# Candor — Hire with clarity.
+# Candor (Hire with clarity)
 
 **Stop guessing. Start knowing.**  
-An end-to-end, cloud-first SaaS platform for honest, verifiable technical hiring—unifying campus intake & resumes, sandboxed DSA & SQL assessments, built-in WebRTC video & Group Discussion rooms, live collaborative coding, and explainable anti-cheat telemetry.
+An end-to-end, cloud-first SaaS platform for honest, verifiable technical hiring, unifying campus intake & resumes, sandboxed DSA & SQL assessments, built-in WebRTC video & Group Discussion rooms, live collaborative coding, and explainable anti-cheat telemetry.
 
 **[Live Deployment → candor-beta.vercel.app](https://candor-beta.vercel.app)** · **[Launch 1-Click Interactive Demo](https://candor-beta.vercel.app/api/auth/demo)** · Persistent PostgreSQL + Private Vercel Blob Storage
 
@@ -46,7 +46,7 @@ Manage hiring drives with a clean hairline KPI band, academic filters (`CGPA`, `
 ---
 
 ### 2. Public Candidate Application Portal *(Replaces Google Forms)*
-Every hiring drive generates a shareable public intake portal (`/apply/[orgSlug]/[jobSlug]`) capturing personal details, academic records (College, Degree, Branch, Graduation Year, CGPA, 10th/12th %, Active Backlogs), skills, GitHub/LinkedIn links, and binary-validated PDF/DOCX resumes—with live **Auto-Eligibility Verification** and automatic single-use OA invite generation for qualifying applicants.
+Every hiring drive generates a shareable public intake portal (`/apply/[orgSlug]/[jobSlug]`) capturing personal details, academic records (College, Degree, Branch, Graduation Year, CGPA, 10th/12th %, Active Backlogs), skills, GitHub/LinkedIn links, and binary-validated PDF/DOCX resumes, with live **Auto-Eligibility Verification** and automatic single-use OA invite generation for qualifying applicants.
 
 ![Candor Public Candidate Application Portal](docs/images/candidate-portal.jpg)
 
@@ -74,20 +74,20 @@ Conduct technical coding, SQL, system design whiteboard, and HR rounds inside a 
 
 ## Complete Feature Set
 
-### Phase 1 — Core Hiring & Assessment Platform
+### Phase 1: Core Hiring & Assessment Platform
 - **Multi-Tenant SaaS Auth & RBAC:** Workspace isolation (`OWNER`, `ADMIN`, `RECRUITER`, `INTERVIEWER`), `scrypt` password hashing, HMAC-SHA256 signed HTTP-only cookies, and edge route guards.
 - **Candidate Intake & Resume Vault:** Shareable public apply portals, duplicate-application guard, Google Forms CSV import/export, academic auto-eligibility cutoffs, and authenticated tenant-scoped PDF/DOCX streaming.
 - **Sandboxed Code & Ephemeral SQL Runners:** Isolated execution with host-secret scrubbing, wall-clock timeout kills, hidden test-case grading, and SQL schema inspection.
 - **Behavioral Integrity Engine:** Explainable 0–100 Integrity Score, event breakdown timeline, and compressed keystroke/snapshot code playback.
 - **Interactive Spotlight Tutorials:** Anchored step-by-step coachmarks with directional pointers and contextual `?` hints across every workspace.
 
-### Phase 2 — End-to-End Hiring Pipeline & AI Co-Pilot
+### Phase 2: End-to-End Hiring Pipeline & AI Co-Pilot
 - **Multi-Stage Pipeline Kanban:** Fixed-height scrollable columns (`Applied → OA → GD → Tech → HR → Offer`) with instant stage progression and AI scorecard badges.
 - **Group Discussion (GD) Rooms:** Multi-participant rooms with discussion topics, countdown timers, raise-hand queues, live speaking-time distribution bars, dynamic participant management, and moderator scoring.
 - **AI Interviewer Co-Pilot:** Generates live verification follow-up questions tailored to the candidate's code or SQL (`OPENAI_API_KEY` supported with an intelligent AST/pattern-aware built-in analyzer).
 - **Question Bank & Plagiarism Scanner:** Author MCQ, DSA, and SQL questions and run cross-candidate token-shingle Jaccard similarity scans across submissions.
 
-### Phase 3 — Enterprise Proctoring & Governance
+### Phase 3: Enterprise Proctoring & Governance
 - **Live Proctor Command Center:** Monitor active OA sessions, watch real-time integrity streams, grant +10 minute timer extensions, broadcast live warning banners into active candidate sessions, and force-close attempts.
 - **Lightweight Tauri Lockdown Desktop Client (`apps/lockdown-desktop`):** Native Rust desktop client inspecting running OS processes for screen-sharing/remote-desktop overlays, enforcing fullscreen kiosk mode, and signing `X-Candor-Lockdown-Attestation` session headers.
 - **Subscription Billing, Webhooks, SSO & Audit Logs:** Plan tiers (`Starter`, `Growth`, `Enterprise`), candidate credit ledger, HMAC-SHA256 signed ATS webhooks, SAML/OIDC SSO settings, GDPR auto-purge retention policies, and immutable compliance audit trails.
@@ -106,7 +106,7 @@ flowchart TB
 
     subgraph Services["Backend & Realtime"]
         API["Next.js API Gateway (Auth, RBAC, Rate Limit, Health)"]
-        RT["Realtime Server (apps/realtime — Yjs + WebRTC Signaling)"]
+        RT["Realtime Server (apps/realtime: Yjs + WebRTC Signaling)"]
         CodeRunner["Isolated Code Sandbox (Local / Docker Containers)"]
         SqlRunner["Ephemeral In-Memory SQL Worker (node:sqlite)"]
         AI["AI Co-Pilot & Scorecard Synthesizer"]

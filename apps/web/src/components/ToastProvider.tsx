@@ -41,7 +41,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ notify }}>
       {children}
-      {/* Fixed overlay toast stack — never shifts page alignment */}
+      {/* Fixed overlay toast stack (never shifts page alignment) */}
       <div
         aria-live="polite"
         className="pointer-events-none fixed bottom-5 right-5 z-[120] flex w-full max-w-sm flex-col gap-2"

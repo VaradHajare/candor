@@ -209,7 +209,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#F59E0B]" />
               <span>
                 <strong className="font-semibold text-[#0F172A]">Interactive Demo Mode</strong>{" "}
-                (Acme Engineering) — Shared sandbox persisted in PostgreSQL.
+                (Acme Engineering): Shared sandbox persisted in PostgreSQL.
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-3">

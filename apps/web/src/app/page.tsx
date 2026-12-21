@@ -42,7 +42,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white text-[#0F172A]">
       <FeatureTour tourId="landing" pageName="Product Tour" steps={LANDING_TOUR} autoStart={false} />
-      {/* Top Navigation Bar — crisp 1px bottom hairline */}
+      {/* Top Navigation Bar (crisp 1px bottom hairline) */}
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/">
@@ -101,7 +101,7 @@ export default function LandingPage() {
             </h1>
             <p className="mt-5 text-[15.5px] leading-relaxed text-[#475569]">
               Replace fragmented forms, coding tests, video calls, and spreadsheets with one
-              cheat-proof platform—from campus intake and SQL/DSA assessments to live
+              cheat-proof platform, from campus intake and SQL/DSA assessments to live
               collaborative interviews.
             </p>
 
@@ -133,7 +133,7 @@ export default function LandingPage() {
               <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
                   <Terminal className="h-3.5 w-3.5 text-[#2563EB]" />
-                  <span>Technical Round — Python &amp; SQL</span>
+                  <span>Technical Round (Python &amp; SQL)</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs font-medium text-[#047857]">
                   <span className="h-2 w-2 rounded-full bg-[#10B981]" />
@@ -324,7 +324,7 @@ export default function LandingPage() {
                 </div>
                 <p className="mt-1.5 text-sm text-[#475569]">
                   Conduct Group Discussions, technical coding, SQL, whiteboard, and HR rounds in
-                  one tab—with Yjs live editing, speaking-time analytics, and side-by-side resumes.
+                  one tab, with Yjs live editing, speaking-time analytics, and side-by-side resumes.
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
@@ -360,7 +360,7 @@ export default function LandingPage() {
                 </div>
                 <p className="mt-1.5 text-sm text-[#475569]">
                   Flag copy-paste bursts, tab switches, and unauthorized overlays with full
-                  keystroke playback—plus live AI follow-up questions that catch second-screen
+                  keystroke playback, plus live AI follow-up questions that catch second-screen
                   fakers.
                 </p>
               </div>
@@ -467,7 +467,7 @@ export default function LandingPage() {
                 </Link>
               </div>
 
-              {/* Growth — 2px Cobalt top edge + quiet in-header RECOMMENDED */}
+              {/* Growth (2px Cobalt top edge + quiet in-header RECOMMENDED) */}
               <div className="flex flex-col justify-between rounded-lg border border-[#E2E8F0] border-t-2 border-t-[#2563EB] bg-white p-6 shadow-xs">
                 <div>
                   <div className="flex items-center justify-between">

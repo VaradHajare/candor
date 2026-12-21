@@ -22,7 +22,7 @@ const APPLY_TOUR: TourStep[] = [
     description:
       "Submit your academic details (CGPA, branch, graduation year, backlogs) and upload a PDF/DOCX resume in one clean portal.",
     howItWorks:
-      "Your resume is validated via binary file signature and stored privately—never on a public Google Drive folder.",
+      "Your resume is validated via binary file signature and stored privately (never on a public Google Drive folder).",
     placement: "right",
   },
   {

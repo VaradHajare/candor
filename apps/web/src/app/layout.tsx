@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Candor — Hire with clarity.",
+  title: "Candor (Hire with clarity)",
   description:
     "The cloud platform built from the ground up for honest, transparent technical assessments, SQL & coding OAs, campus intake, and live collaborative interviews.",
 };

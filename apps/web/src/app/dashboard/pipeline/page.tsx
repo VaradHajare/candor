@@ -142,15 +142,15 @@ export default function PipelineKanbanPage() {
                           </p>
                           <p
                             className="mt-0.5 truncate text-[11px] text-[#64748B]"
-                            title={`${app.candidate.college || "University"} · CGPA ${app.candidate.cgpa ?? "—"}`}
+                            title={`${app.candidate.college || "University"} · CGPA ${app.candidate.cgpa ?? "-"}`}
                           >
                             {app.candidate.college || "University"} · CGPA{" "}
-                            {app.candidate.cgpa?.toFixed(2) ?? "—"}
+                            {app.candidate.cgpa?.toFixed(2) ?? "-"}
                           </p>
 
                           <div className="mt-2.5 flex items-center justify-between border-t border-[#E2E8F0] pt-2 text-[11px] tabular-nums">
                             <span className="truncate font-medium text-[#475569]">
-                              OA {app.oaScore ?? "—"}% · SQL {app.sqlScore ?? "—"}%
+                              OA {app.oaScore ?? "-"}% · SQL {app.sqlScore ?? "-"}%
                             </span>
                             <span className="inline-flex shrink-0 items-center gap-1 font-medium text-[#0F172A]">
                               <span

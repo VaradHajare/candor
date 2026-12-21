@@ -2,7 +2,7 @@
   "name": "candor",
   "version": "1.0.0",
   "private": true,
-  "description": "Candor — Cloud-based end-to-end technical hiring, SQL & coding assessment, live collaborative interview, and integrity platform.",
+  "description": "Candor (Hire with clarity): Cloud-based end-to-end technical hiring, SQL & coding assessment, live collaborative interview, and integrity platform.",
   "workspaces": [
     "apps/*",
     "packages/*"

@@ -198,7 +198,7 @@ export default function QuestionBankPage() {
           <div className="rounded-lg border border-blue-200 bg-blue-50/40 p-4 text-xs">
             <div className="flex items-center justify-between">
               <p className="font-bold text-[#0F172A]">
-                Cross-Candidate Similarity Report — {plagiarismReport.questionTitle} (
+                Cross-Candidate Similarity Report: {plagiarismReport.questionTitle} (
                 {plagiarismReport.submissionsAnalyzed} submissions)
               </p>
               <button
