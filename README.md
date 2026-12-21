@@ -70,13 +70,6 @@ Conduct technical coding, SQL, system design whiteboard, and HR rounds inside a 
 
 ---
 
-### 5. Brand Identity & Design System
-Built around a Swiss-precision **Crisp Light Enterprise** visual system (`#FFFFFF` / `#F8FAFC` surfaces, `#E2E8F0` hairline borders, `#0F172A` ink, `#2563EB` Cobalt Primary, `#10B981` Verified Emerald, `#F59E0B` Integrity Amber) paired with anchored **Interactive Spotlight Tutorial Popups** across every page.
-
-![Candor Brand Identity Guidelines](docs/images/brand-identity.jpg)
-
----
-
 ## Complete Feature Set
 
 ### Phase 1 — Core Hiring & Assessment Platform
