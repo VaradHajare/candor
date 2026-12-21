@@ -3,11 +3,12 @@ generator client {
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
-// Local development defaults to zero-setup SQLite; switch provider to "postgresql"
-// with docker-compose.yml for multi-node cloud production deployments.
+// Managed PostgreSQL (Prisma Postgres on Vercel / Docker Postgres locally).
+// Pooled URL handles serverless runtime traffic; directUrl handles schema pushes & migrations.
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("STORAGE_DATABASE_URL_POOLED")
+  directUrl = env("STORAGE_DATABASE_URL")
 }
 
 model Organization {

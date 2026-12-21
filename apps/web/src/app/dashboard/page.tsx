@@ -32,7 +32,7 @@ const OVERVIEW_TOUR: TourStep[] = [
     title: "Core Platform Workspaces",
     description: "Jump straight into the Candidate Directory, Timed SQL & DSA OA Sandbox, or Live Collaborative Interview Room.",
     howItWorks:
-      "Every module shares the same multi-tenant PostgreSQL/SQLite candidate record so resumes, OA scores, and interview notes stay unified.",
+      "Every module shares the same multi-tenant PostgreSQL candidate record so resumes, OA scores, and interview notes stay unified.",
     placement: "bottom",
   },
   {
@@ -184,7 +184,11 @@ export default function DashboardOverviewPage() {
             <p className="mt-3 text-xs font-medium text-[#2563EB]">Open Directory →</p>
           </Link>
           <Link
-            href="/oa/demo-aarav-oa-token"
+            href={
+              org?.slug === "acme-engineering"
+                ? "/oa/demo-aarav-oa-token"
+                : "/dashboard/assessments"
+            }
             className="flex flex-col justify-between rounded-lg border border-[#E2E8F0] bg-white p-5 transition-colors hover:border-blue-300"
           >
             <div>
@@ -193,10 +197,16 @@ export default function DashboardOverviewPage() {
                 Test DSA, SQL &amp; MCQ Environment
               </p>
             </div>
-            <p className="mt-3 text-xs font-medium text-[#2563EB]">Launch Demo OA →</p>
+            <p className="mt-3 text-xs font-medium text-[#2563EB]">
+              {org?.slug === "acme-engineering" ? "Launch Demo OA →" : "Manage Assessments →"}
+            </p>
           </Link>
           <Link
-            href="/interview/demo-tech-round-2"
+            href={
+              org?.slug === "acme-engineering"
+                ? "/interview/demo-tech-round-2"
+                : "/dashboard/interviews"
+            }
             className="flex flex-col justify-between rounded-lg border border-[#E2E8F0] bg-white p-5 transition-colors hover:border-blue-300"
           >
             <div>
@@ -205,7 +215,9 @@ export default function DashboardOverviewPage() {
                 Video + Yjs IDE + AI Co-Pilot
               </p>
             </div>
-            <p className="mt-3 text-xs font-medium text-[#2563EB]">Enter Demo Room →</p>
+            <p className="mt-3 text-xs font-medium text-[#2563EB]">
+              {org?.slug === "acme-engineering" ? "Enter Demo Room →" : "Schedule & Join Rooms →"}
+            </p>
           </Link>
         </div>
 

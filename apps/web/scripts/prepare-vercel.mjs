@@ -1,25 +1,33 @@
 import { execSync } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
 
-const cwd = process.cwd();
-const buildDbPath = path.join(cwd, "prisma", "template.db");
+const directPostgres =
+  process.env.STORAGE_DATABASE_URL ||
+  (process.env.DATABASE_URL?.startsWith("postgres") ? process.env.DATABASE_URL : undefined);
+
+const pooledPostgres =
+  process.env.STORAGE_DATABASE_URL_POOLED ||
+  directPostgres;
+
 const buildEnv = {
   ...process.env,
-  DATABASE_URL: `file:${buildDbPath}`,
-  CANDOR_STORAGE_DIR: path.join(cwd, "uploads"),
+  ...(pooledPostgres ? { STORAGE_DATABASE_URL_POOLED: pooledPostgres } : {}),
+  ...(directPostgres ? { STORAGE_DATABASE_URL: directPostgres } : {}),
 };
 
-if (fs.existsSync(buildDbPath)) {
-  fs.rmSync(buildDbPath, { force: true });
-}
-
-console.log("[candor] Generating Prisma client...");
+console.log("[candor] Generating Prisma PostgreSQL client...");
 execSync("npx prisma generate", { stdio: "inherit", env: buildEnv });
 
-console.log("[candor] Building pre-seeded template database for serverless runtime...");
-execSync("npx prisma db push --skip-generate", { stdio: "inherit", env: buildEnv });
-execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env: buildEnv });
+if (directPostgres) {
+  console.log("[candor] Syncing schema to managed PostgreSQL (safe non-destructive db push)...");
+  execSync("npx prisma db push --skip-generate", { stdio: "inherit", env: buildEnv });
+
+  console.log("[candor] Ensuring idempotent Acme Engineering interactive demo workspace...");
+  execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env: buildEnv });
+} else {
+  console.warn(
+    "[candor] STORAGE_DATABASE_URL not set at build time — skipping db push & demo seed."
+  );
+}
 
 console.log("[candor] Building Next.js production bundle...");
-execSync("npx next build", { stdio: "inherit", env: process.env });
+execSync("npx next build", { stdio: "inherit", env: buildEnv });

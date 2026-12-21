@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutGrid,
-  Briefcase,
   Users,
   KanbanSquare,
   ClipboardCheck,
@@ -15,9 +14,11 @@ import {
   Settings,
   LogOut,
   HelpCircle,
+  RotateCcw,
 } from "lucide-react";
 import { CandorLogo } from "./CandorLogo";
 import { triggerPageTour } from "./FeatureTour";
+import { useToast } from "./ToastProvider";
 
 interface UserInfo {
   name: string;
@@ -45,8 +46,10 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { notify } = useToast();
   const [user, setUser] = useState<UserInfo | null>(null);
   const [checking, setChecking] = useState(true);
+  const [resettingDemo, setResettingDemo] = useState(false);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -66,6 +69,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     router.push("/login");
   }
 
+  async function handleResetDemo() {
+    setResettingDemo(true);
+    try {
+      const res = await fetch("/api/demo/reset", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        notify(data.error || "Unable to reset demo workspace", "error");
+        return;
+      }
+      notify("Demo workspace restored to clean baseline.");
+      window.location.reload();
+    } finally {
+      setResettingDemo(false);
+    }
+  }
+
   if (checking) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm text-[#64748B]">
@@ -73,6 +92,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
+  const isDemoWorkspace = user?.org?.slug === "acme-engineering";
 
   return (
     <div className="flex min-h-screen bg-white text-[#0F172A]">
@@ -126,7 +147,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="flex items-center justify-between text-[11px] font-medium text-[#64748B]">
                 <span className="truncate">{user.org.name}</span>
                 <span className="font-mono-code text-[10px] font-semibold text-[#2563EB]">
-                  {user.org.planTier}
+                  {isDemoWorkspace ? "DEMO" : user.org.planTier}
                 </span>
               </div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -181,7 +202,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content */}
-      <main className="min-w-0 flex-1 bg-white">{children}</main>
+      <main className="min-w-0 flex-1 bg-white">
+        {isDemoWorkspace && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-8 py-2 text-xs">
+            <div className="flex items-center gap-2 text-[#475569]">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#F59E0B]" />
+              <span>
+                <strong className="font-semibold text-[#0F172A]">Interactive Demo Mode</strong>{" "}
+                (Acme Engineering) — Shared sandbox persisted in PostgreSQL.
+              </span>
+            </div>
+            <div className="flex shrink-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={handleResetDemo}
+                disabled={resettingDemo}
+                className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#475569] hover:border-slate-300 hover:text-[#0F172A] disabled:opacity-60"
+              >
+                <RotateCcw className="h-3 w-3" />
+                {resettingDemo ? "Resetting..." : "Reset Demo"}
+              </button>
+              <Link
+                href="/signup"
+                className="text-[11.5px] font-semibold text-[#2563EB] hover:underline"
+              >
+                Create your own workspace →
+              </Link>
+            </div>
+          </div>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

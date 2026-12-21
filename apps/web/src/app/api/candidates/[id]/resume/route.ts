@@ -5,7 +5,8 @@ import { buildSamplePdfBuffer, readTenantResume } from "@/lib/storage";
 
 /**
  * Tenant-scoped authenticated resume viewer/downloader.
- * Prevents cross-tenant PII leaks—resumes are never exposed on public URLs.
+ * Prevents cross-tenant PII leaks—resumes are stored in private Vercel Blob
+ * (or private disk in local dev) and never exposed on public URLs.
  */
 export async function GET(
   _req: Request,
@@ -27,13 +28,16 @@ export async function GET(
     }
 
     let fileBuffer: Buffer;
+    let storageProvider: string;
     try {
-      fileBuffer = await readTenantResume(
+      const stored = await readTenantResume(
         session.orgId,
         candidate.resumeStorageKey
       );
+      fileBuffer = stored.buffer;
+      storageProvider = stored.provider;
     } catch {
-      // Ephemeral serverless cold-start fallback: regenerate PDF summary from stored academic profile
+      // Fallback for legacy/unmigrated records: regenerate PDF summary from academic profile
       const skills = JSON.parse(candidate.skillsJson || "[]") as string[];
       fileBuffer = buildSamplePdfBuffer([
         `${candidate.name} — Candidate Resume`,
@@ -44,6 +48,7 @@ export async function GET(
         `GitHub: ${candidate.githubUrl || "N/A"}`,
         `LinkedIn: ${candidate.linkedinUrl || "N/A"}`,
       ]);
+      storageProvider = "generated-fallback";
     }
 
     return new NextResponse(new Uint8Array(fileBuffer), {
@@ -52,6 +57,7 @@ export async function GET(
         "Content-Type": candidate.resumeMimeType || "application/pdf",
         "Content-Disposition": `inline; filename="${candidate.resumeFileName || "Resume.pdf"}"`,
         "Cache-Control": "private, no-store",
+        "X-Candor-Storage": storageProvider,
       },
     });
   } catch (err) {

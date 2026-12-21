@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import { get as getBlob, put as putBlob } from "@vercel/blob";
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -9,6 +10,10 @@ export interface StoredFileMeta {
   fileName: string;
   mimeType: string;
   sizeBytes: number;
+}
+
+export function isBlobStorageEnabled(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 function getStorageRoot(): string {
@@ -95,8 +100,24 @@ export async function saveTenantResume(
     .replace(/[^a-zA-Z0-9._-]/g, "_")
     .slice(0, 80);
   const storageKey = `${safeOrg}/${randomId}_${safeBase}`;
-  const fullPath = path.join(getStorageRoot(), storageKey);
 
+  if (isBlobStorageEnabled()) {
+    const uploaded = await putBlob(storageKey, buffer, {
+      access: "private",
+      contentType: validation.mimeType,
+      addRandomSuffix: false,
+      allowOverwrite: true,
+    });
+
+    return {
+      storageKey: uploaded.pathname,
+      fileName: safeBase,
+      mimeType: validation.mimeType,
+      sizeBytes: buffer.length,
+    };
+  }
+
+  const fullPath = path.join(getStorageRoot(), storageKey);
   await fs.mkdir(path.dirname(fullPath), { recursive: true });
   await fs.writeFile(fullPath, buffer);
 
@@ -111,19 +132,35 @@ export async function saveTenantResume(
 export async function readTenantResume(
   orgId: string,
   storageKey: string
-): Promise<Buffer> {
+): Promise<{ buffer: Buffer; provider: "vercel-blob" | "local" }> {
   const safeOrg = orgId.replace(/[^a-zA-Z0-9_-]/g, "");
   // Prevent path traversal and cross-tenant file reads
   if (!storageKey.startsWith(`${safeOrg}/`) || storageKey.includes("..")) {
     throw new Error("Forbidden storage access");
   }
+
+  if (isBlobStorageEnabled()) {
+    const result = await getBlob(storageKey, {
+      access: "private",
+      useCache: false,
+    });
+    if (result && result.statusCode === 200 && result.stream) {
+      const arrayBuf = await new Response(result.stream).arrayBuffer();
+      return {
+        buffer: Buffer.from(arrayBuf),
+        provider: "vercel-blob",
+      };
+    }
+  }
+
   const primaryPath = path.join(getStorageRoot(), storageKey);
   try {
-    return await fs.readFile(primaryPath);
+    const buf = await fs.readFile(primaryPath);
+    return { buffer: buf, provider: "local" };
   } catch {
-    // Fallback to read-only bundled seeded resumes on serverless deployments
     const bundledPath = path.resolve(process.cwd(), "uploads", storageKey);
-    return fs.readFile(bundledPath);
+    const buf = await fs.readFile(bundledPath);
+    return { buffer: buf, provider: "local" };
   }
 }
 

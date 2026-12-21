@@ -113,12 +113,12 @@ export default function LandingPage() {
                 <span>Start free trial</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                href="/dashboard/candidates"
+              <a
+                href="/api/auth/demo"
                 className="inline-flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-white px-5 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F8FAFC]"
               >
                 <span>Interactive demo</span>
-              </Link>
+              </a>
             </div>
 
             <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-[12px] text-[#64748B]">

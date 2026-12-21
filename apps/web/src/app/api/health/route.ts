@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { isBlobStorageEnabled } from "@/lib/storage";
 
 export async function GET() {
   const started = Date.now();
@@ -9,6 +10,8 @@ export async function GET() {
       status: "ok",
       service: "candor-web",
       db: "connected",
+      dbProvider: "postgresql",
+      resumeStorage: isBlobStorageEnabled() ? "vercel-blob" : "local",
       latencyMs: Date.now() - started,
       timestamp: new Date().toISOString(),
     });

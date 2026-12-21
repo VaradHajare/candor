@@ -5,7 +5,7 @@
 **Stop guessing. Start knowing.**  
 An end-to-end, cloud-first SaaS platform for honest, verifiable technical hiring—unifying campus intake & resumes, sandboxed DSA & SQL assessments, built-in WebRTC video & Group Discussion rooms, live collaborative coding, and explainable anti-cheat telemetry.
 
-**[Live Deployment → candor-beta.vercel.app](https://candor-beta.vercel.app)** · Demo login: `elena@acme.dev` / `candor123`
+**[Live Deployment → candor-beta.vercel.app](https://candor-beta.vercel.app)** · **[Launch 1-Click Interactive Demo](https://candor-beta.vercel.app/api/auth/demo)** · Persistent PostgreSQL + Private Vercel Blob Storage
 
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-0F172A?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-2563EB?style=flat-square&logo=typescript&logoColor=white)
@@ -113,8 +113,8 @@ flowchart TB
     end
 
     subgraph Storage["Data & Files"]
-        DB["Prisma ORM (SQLite Dev / PostgreSQL Prod)"]
-        Vault["Private Tenant-Scoped Resume Vault (Disk / S3)"]
+        DB["Prisma ORM (Managed PostgreSQL)"]
+        Vault["Private Tenant-Scoped Resume Vault (Vercel Blob / Disk)"]
     end
 
     Web --> API
@@ -165,7 +165,8 @@ candor/
 ## Quick Start (Local Development)
 
 ### Prerequisites
-- **Node.js 22+** (Node 26 recommended for native `node:sqlite` SQL sandbox)
+- **Node.js 24+** (includes native `node:sqlite` for ephemeral in-memory SQL grading sandboxes)
+- **PostgreSQL 16** (run `docker compose up -d postgres` locally, or connect Prisma Postgres on Vercel)
 - **Python 3** *(optional, for local Python DSA execution)*
 
 ### Setup & Run
@@ -173,10 +174,11 @@ candor/
 # 1. Install all workspace dependencies
 npm install
 
-# 2. Configure environment variables
+# 2. Start local PostgreSQL and configure environment variables
+docker compose up -d postgres
 cp .env.example apps/web/.env
 
-# 3. Generate Prisma client, initialize database, and load realistic demo data
+# 3. Generate Prisma client, push PostgreSQL schema, and seed the Acme Engineering demo workspace
 npm run db:generate -w apps/web
 npm run db:push
 npm run db:seed
@@ -184,6 +186,11 @@ npm run db:seed
 # 4. Launch both Web App (port 3000) and Realtime Yjs Server (port 4001)
 npm run dev
 ```
+
+### Interactive Demo vs Real Workspaces
+Candor supports **two side-by-side modes** in production:
+- **1-Click Interactive Demo (`/api/auth/demo`):** Instant access into the pre-seeded **Acme Engineering** workspace (`elena@acme.dev` / `candor123`) with 6 candidates, real PDF resumes, DSA + SQL OAs, live interview rooms, and a 1-click **Reset Demo** button in the top bar.
+- **Persistent Team Workspaces (`/signup`):** Any company can register their own isolated organization backed by managed **PostgreSQL** and **Private Vercel Blob** resume storage. Demo resets are strictly scoped to `acme-engineering` and never touch real workspaces.
 
 ### Demo Credentials & Direct Links
 | Surface | URL | Notes |
@@ -216,4 +223,4 @@ npm run build
 docker compose up -d
 ```
 
-For production PostgreSQL deployments, update `datasource db { provider = "postgresql" }` in `apps/web/prisma/schema.prisma`, set `DATABASE_URL` and `CANDOR_COOKIE_SECURE="true"`, and deploy using `apps/web/Dockerfile` and `apps/realtime/Dockerfile`.
+Candor runs out-of-the-box on **Vercel** with managed **Prisma Postgres** (`STORAGE_DATABASE_URL_POOLED` + `STORAGE_DATABASE_URL`) and **Private Vercel Blob** (`BLOB_READ_WRITE_TOKEN`), or self-hosted via `apps/web/Dockerfile`, `apps/realtime/Dockerfile`, and `docker-compose.yml`.
