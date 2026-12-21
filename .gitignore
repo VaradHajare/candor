@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js & Build outputs
+.next/
+dist/
+out/
+*.tsbuildinfo
+
+# Local database, uploads & environment secrets
+.env
+.env.local
+.env.*.local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+apps/web/uploads/
+uploads/
+
+# Rust / Tauri build artifacts
+apps/lockdown-desktop/src-tauri/target/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

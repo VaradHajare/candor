@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --candor-bg: #ffffff;
+  --candor-surface: #f8fafc;
+  --candor-border: #e2e8f0;
+  --candor-ink: #0f172a;
+  --candor-muted: #64748b;
+  --candor-cobalt: #2563eb;
+  --candor-emerald: #10b981;
+  --candor-amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--candor-bg);
+  color: var(--candor-ink);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+}
+
+.candor-grid-bg {
+  background-image: linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

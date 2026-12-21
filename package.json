@@ -1,0 +1,22 @@
+{
+  "name": "candor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Candor — Cloud-based end-to-end technical hiring, SQL & coding assessment, live collaborative interview, and integrity platform.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,realtime -c blue,green \"npm run dev -w apps/web\" \"npm run dev -w apps/realtime\"",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:realtime": "npm run dev -w apps/realtime",
+    "build": "npm run build -w apps/web && npm run build -w apps/realtime",
+    "db:push": "npm run db:push -w apps/web",
+    "db:seed": "npm run db:seed -w apps/web",
+    "test": "npm run test -w apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

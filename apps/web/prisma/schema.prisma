@@ -1,0 +1,389 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local development defaults to zero-setup SQLite; switch provider to "postgresql"
+// with docker-compose.yml for multi-node cloud production deployments.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id               String   @id @default(cuid())
+  name             String
+  slug             String   @unique
+  planTier         String   @default("GROWTH") // STARTER | GROWTH | ENTERPRISE
+  candidateCredits Int      @default(250)
+  creditsUsed      Int      @default(0)
+  logoUrl          String?
+  ssoEnabled       Boolean  @default(false)
+  ssoProvider      String?
+  ssoIssuerUrl     String?
+  retentionDays    Int      @default(180)
+  settingsJson     String   @default("{}")
+  createdAt        DateTime @default(now())
+
+  memberships      Membership[]
+  jobOpenings      JobOpening[]
+  candidates       Candidate[]
+  applications     Application[]
+  questions        Question[]
+  assessments      Assessment[]
+  attempts         AssessmentAttempt[]
+  interviewRooms   InterviewRoom[]
+  integrityEvents  IntegrityEvent[]
+  scorecards       Scorecard[]
+  webhooks         WebhookEndpoint[]
+  auditLogs        AuditLog[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+
+  memberships  Membership[]
+  scorecards   Scorecard[]
+}
+
+model Membership {
+  id     String @id @default(cuid())
+  orgId  String
+  userId String
+  role   String @default("RECRUITER") // OWNER | ADMIN | RECRUITER | INTERVIEWER
+
+  org    Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, userId])
+  @@index([orgId])
+}
+
+model JobOpening {
+  id                   String   @id @default(cuid())
+  orgId                String
+  slug                 String
+  title                String
+  department           String   @default("Engineering")
+  location             String   @default("Remote / Hybrid")
+  description          String   @default("")
+  publicApplyEnabled   Boolean  @default(true)
+  formSchemaJson       String   @default("{}")
+  eligibilityRulesJson String   @default("{\"minCgpa\":7.0,\"maxBacklogs\":0,\"allowedGradYears\":[2026,2027]}")
+  pipelineStagesJson   String   @default("[\"Applied\",\"OA\",\"GD\",\"Tech\",\"HR\",\"Offer\"]")
+  assessmentId         String?
+  status               String   @default("ACTIVE") // ACTIVE | PAUSED | CLOSED
+  createdAt            DateTime @default(now())
+
+  org                  Organization    @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  assessment           Assessment?     @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
+  applications         Application[]
+  interviewRooms       InterviewRoom[]
+
+  @@unique([orgId, slug])
+  @@index([orgId])
+}
+
+model Candidate {
+  id               String   @id @default(cuid())
+  orgId            String
+  email            String
+  name             String
+  phone            String?
+  college          String?
+  degree           String?
+  branch           String?
+  gradYear         Int?
+  cgpa             Float?
+  tenthPct         Float?
+  twelfthPct       Float?
+  activeBacklogs   Int      @default(0)
+  skillsJson       String   @default("[]")
+  githubUrl        String?
+  linkedinUrl      String?
+  portfolioUrl     String?
+  resumeStorageKey String?
+  resumeFileName   String?
+  resumeMimeType   String?
+  resumeSizeBytes  Int?
+  source           String   @default("FORM") // FORM | CSV | MANUAL
+  customFieldsJson String   @default("{}")
+  createdAt        DateTime @default(now())
+
+  org              Organization        @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  applications     Application[]
+  attempts         AssessmentAttempt[]
+
+  @@unique([orgId, email])
+  @@index([orgId])
+}
+
+model Application {
+  id                String   @id @default(cuid())
+  orgId             String
+  jobId             String
+  candidateId       String
+  currentStage      String   @default("Applied") // Applied | OA | GD | Tech | HR | Offer | Rejected
+  eligibilityStatus String   @default("ELIGIBLE") // ELIGIBLE | INELIGIBLE | REVIEW
+  eligibilityNotes  String   @default("")
+  oaScore           Float?
+  sqlScore          Float?
+  integrityScore    Float?
+  overallScore      Float?
+  status            String   @default("ACTIVE") // ACTIVE | HIRED | REJECTED | WITHDRAWN
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  org               Organization        @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  job               JobOpening          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  candidate         Candidate           @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  attempts          AssessmentAttempt[]
+  interviewRooms    InterviewRoom[]
+  scorecards        Scorecard[]
+
+  @@unique([jobId, candidateId])
+  @@index([orgId, jobId])
+}
+
+model Question {
+  id                String   @id @default(cuid())
+  orgId             String
+  type              String   // MCQ | CODE | SQL | TEXT
+  title             String
+  promptMd          String
+  difficulty        String   @default("MEDIUM") // EASY | MEDIUM | HARD
+  points            Int      @default(100)
+  tagsJson          String   @default("[]")
+  mcqOptionsJson    String?
+  mcqCorrectJson    String?
+  starterCodeJson   String?  // { python: "...", javascript: "...", sql: "..." }
+  testCasesJson     String?  // [{ input, expectedOutput, hidden }]
+  sqlSchemaSql      String?
+  sqlSampleSeedSql  String?
+  sqlHiddenSeedSql  String?
+  sqlExpectedQuery  String?
+  sqlOrderSensitive Boolean  @default(false)
+  timeLimitMs       Int      @default(3000)
+  memoryLimitMb     Int      @default(256)
+  createdAt         DateTime @default(now())
+
+  org                 Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  assessmentQuestions AssessmentQuestion[]
+  submissions         Submission[]
+
+  @@index([orgId, type])
+}
+
+model Assessment {
+  id                   String   @id @default(cuid())
+  orgId                String
+  title                String
+  description          String   @default("")
+  durationSec          Int      @default(3600)
+  passingPct           Int      @default(60)
+  proctoringConfigJson String   @default("{\"requireFullscreen\":true,\"webcamConsent\":true,\"detectPaste\":true,\"detectTabSwitch\":true}")
+  strictLockdown       Boolean  @default(false)
+  createdAt            DateTime @default(now())
+
+  org                  Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  questions            AssessmentQuestion[]
+  attempts             AssessmentAttempt[]
+  jobOpenings          JobOpening[]
+
+  @@index([orgId])
+}
+
+model AssessmentQuestion {
+  id             String  @id @default(cuid())
+  assessmentId   String
+  questionId     String
+  orderIndex     Int     @default(0)
+  pointsOverride Int?
+
+  assessment     Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  question       Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([assessmentId, questionId])
+}
+
+model AssessmentAttempt {
+  id                  String    @id @default(cuid())
+  orgId               String
+  assessmentId        String
+  applicationId       String?
+  candidateId         String
+  inviteToken         String    @unique
+  consentAcceptedAt   DateTime?
+  startedAt           DateTime?
+  expiresAt           DateTime?
+  submittedAt         DateTime?
+  score               Float?
+  dsaScore            Float?
+  sqlScore            Float?
+  mcqScore            Float?
+  integrityScore      Float     @default(100)
+  integrityFlagsCount Int       @default(0)
+  lockdownVerified    Boolean   @default(false)
+  status              String    @default("INVITED") // INVITED | IN_PROGRESS | SUBMITTED | EXPIRED
+  draftsJson          String    @default("{}")
+  proctorNotice       String?
+  createdAt           DateTime  @default(now())
+
+  org                 Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  assessment          Assessment           @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  application         Application?         @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  candidate           Candidate            @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  submissions         Submission[]
+  integrityEvents     IntegrityEvent[]
+  replaySnapshots     CodeReplaySnapshot[]
+
+  @@index([orgId, status])
+}
+
+model Submission {
+  id             String   @id @default(cuid())
+  attemptId      String
+  questionId     String
+  language       String
+  sourceCode     String
+  mode           String   @default("RUN") // RUN | SUBMIT
+  status         String   @default("PENDING") // PENDING | PASSED | FAILED | ERROR | TIMEOUT
+  passedTests    Int      @default(0)
+  totalTests     Int      @default(0)
+  runtimeMs      Int      @default(0)
+  memoryKb       Int      @default(0)
+  stdout         String   @default("")
+  stderr         String   @default("")
+  resultRowsJson String?
+  createdAt      DateTime @default(now())
+
+  attempt        AssessmentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question       Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId, questionId])
+}
+
+model InterviewRoom {
+  id                String    @id @default(cuid())
+  orgId             String
+  applicationId     String?
+  jobId             String?
+  type              String    @default("TECH") // TECH | GD | HR | SYSTEM_DESIGN
+  title             String
+  topic             String?
+  scheduledAt       DateTime  @default(now())
+  startedAt         DateTime?
+  endedAt           DateTime?
+  activeMode        String    @default("CODE") // CODE | SQL | WHITEBOARD
+  activeLanguage    String    @default("python")
+  activeQuestionId  String?
+  sharedCode        String    @default("")
+  whiteboardJson    String    @default("[]")
+  participantsJson  String    @default("[]")
+  speakingStatsJson String    @default("{}")
+  status            String    @default("SCHEDULED") // SCHEDULED | LIVE | COMPLETED
+  createdAt         DateTime  @default(now())
+
+  org               Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  application       Application?         @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  job               JobOpening?          @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  integrityEvents   IntegrityEvent[]
+  replaySnapshots   CodeReplaySnapshot[]
+  scorecards        Scorecard[]
+
+  @@index([orgId, status])
+}
+
+model IntegrityEvent {
+  id          String   @id @default(cuid())
+  orgId       String
+  attemptId   String?
+  roomId      String?
+  type        String   // TAB_SWITCH | WINDOW_BLUR | FULLSCREEN_EXIT | LARGE_PASTE | DEVTOOLS_OPEN | MULTI_DISPLAY | BURST_INSERT | LOCKDOWN_PROCESS
+  severity    String   @default("LOW") // INFO | LOW | MEDIUM | HIGH
+  summary     String
+  payloadJson String   @default("{}")
+  occurredAt  DateTime @default(now())
+
+  org         Organization       @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  attempt     AssessmentAttempt? @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  room        InterviewRoom?     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, occurredAt])
+  @@index([attemptId])
+  @@index([roomId])
+}
+
+model CodeReplaySnapshot {
+  id         String   @id @default(cuid())
+  attemptId  String?
+  roomId     String?
+  questionId String?
+  language   String   @default("python")
+  code       String
+  elapsedSec Int      @default(0)
+  eventLabel String?
+  createdAt  DateTime @default(now())
+
+  attempt    AssessmentAttempt? @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  room       InterviewRoom?     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId, elapsedSec])
+  @@index([roomId, elapsedSec])
+}
+
+model Scorecard {
+  id             String   @id @default(cuid())
+  orgId          String
+  applicationId  String
+  roomId         String?
+  reviewerId     String
+  ratingsJson    String   @default("{}")
+  notes          String   @default("")
+  aiSummary      String?
+  recommendation String   @default("HIRE") // STRONG_HIRE | HIRE | MAYBE | NO_HIRE
+  createdAt      DateTime @default(now())
+
+  org            Organization   @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  application    Application    @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  room           InterviewRoom? @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  reviewer       User           @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, applicationId])
+}
+
+model WebhookEndpoint {
+  id              String    @id @default(cuid())
+  orgId           String
+  url             String
+  secret          String
+  eventsJson      String    @default("[\"application.created\",\"assessment.submitted\",\"interview.completed\"]")
+  enabled         Boolean   @default(true)
+  lastStatus      Int?
+  lastTriggeredAt DateTime?
+  createdAt       DateTime  @default(now())
+
+  org             Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId])
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  orgId        String
+  actorId      String?
+  actorEmail   String?
+  action       String
+  targetType   String
+  targetId     String?
+  metadataJson String   @default("{}")
+  createdAt    DateTime @default(now())
+
+  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, createdAt])
+}

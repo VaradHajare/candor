@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Candor Lockdown",
+  "version": "1.0.0",
+  "identifier": "com.candor.lockdown",
+  "app": {
+    "windows": [
+      {
+        "title": "Candor Lockdown — Verified Assessment Session",
+        "fullscreen": true,
+        "alwaysOnTop": true,
+        "decorations": false,
+        "resizable": false
+      }
+    ]
+  }
+}
