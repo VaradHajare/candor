@@ -5,6 +5,8 @@
 **Stop guessing. Start knowing.**  
 An end-to-end, cloud-first SaaS platform for honest, verifiable technical hiring—unifying campus intake & resumes, sandboxed DSA & SQL assessments, built-in WebRTC video & Group Discussion rooms, live collaborative coding, and explainable anti-cheat telemetry.
 
+**[Live Deployment → candor-beta.vercel.app](https://candor-beta.vercel.app)** · Demo login: `elena@acme.dev` / `candor123`
+
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-0F172A?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-2563EB?style=flat-square&logo=typescript&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-ORM-0F172A?style=flat-square&logo=prisma)
