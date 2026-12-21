@@ -12,6 +12,9 @@ export interface StoredFileMeta {
 }
 
 function getStorageRoot(): string {
+  if (process.env.VERCEL === "1" && !process.env.CANDOR_STORAGE_DIR) {
+    return "/tmp/candor-uploads";
+  }
   const configured = process.env.CANDOR_STORAGE_DIR || "./uploads";
   return path.resolve(process.cwd(), configured);
 }
@@ -114,8 +117,14 @@ export async function readTenantResume(
   if (!storageKey.startsWith(`${safeOrg}/`) || storageKey.includes("..")) {
     throw new Error("Forbidden storage access");
   }
-  const fullPath = path.join(getStorageRoot(), storageKey);
-  return fs.readFile(fullPath);
+  const primaryPath = path.join(getStorageRoot(), storageKey);
+  try {
+    return await fs.readFile(primaryPath);
+  } catch {
+    // Fallback to read-only bundled seeded resumes on serverless deployments
+    const bundledPath = path.resolve(process.cwd(), "uploads", storageKey);
+    return fs.readFile(bundledPath);
+  }
 }
 
 /**

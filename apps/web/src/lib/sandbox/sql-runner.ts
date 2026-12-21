@@ -98,7 +98,7 @@ async function executeSqlInIsolatedWorker(
 
   return new Promise((resolve) => {
     const start = Date.now();
-    const child = spawn(process.execPath, ["-e", workerScript], {
+    const child = spawn(process.execPath, ["--no-warnings", "-e", workerScript], {
       env: { NODE_ENV: "production", PATH: process.env.PATH || "" }, // Strip all host secrets
       stdio: ["pipe", "pipe", "pipe"],
     });

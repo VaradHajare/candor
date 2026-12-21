@@ -77,6 +77,7 @@ export async function setSessionCookie(payload: Omit<SessionPayload, "exp">) {
   const token = signSessionToken(payload);
   const store = await cookies();
   const isHttps =
+    process.env.VERCEL === "1" ||
     process.env.CANDOR_COOKIE_SECURE === "true" ||
     (process.env.NEXT_PUBLIC_APP_URL || "").startsWith("https://");
   store.set(SESSION_COOKIE, token, {
