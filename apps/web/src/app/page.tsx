@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Play, Terminal, Video, Database, ShieldCheck } from "lucide-react";
 import { CandorLogo } from "@/components/CandorLogo";
 import { FeatureTour, TourStep, TourTriggerButton } from "@/components/FeatureTour";
+import { getPlanById } from "@/lib/billing";
 
 const LANDING_TOUR: TourStep[] = [
   {
@@ -38,6 +39,8 @@ const LANDING_TOUR: TourStep[] = [
 
 export default function LandingPage() {
   const [annual, setAnnual] = useState(false);
+  const starterPlan = getPlanById("STARTER");
+  const growthPlan = getPlanById("GROWTH");
 
   return (
     <div className="min-h-screen bg-white text-[#0F172A]">
@@ -433,7 +436,7 @@ export default function LandingPage() {
                   <p className="text-sm font-semibold text-[#0F172A]">Starter</p>
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-3xl font-bold tracking-tight tabular-nums">
-                      ${annual ? 63 : 79}
+                      ${annual ? starterPlan.annualPriceUsd : starterPlan.monthlyPriceUsd}
                     </span>
                     <span className="text-xs text-[#64748B]">/ month</span>
                   </div>
@@ -478,7 +481,7 @@ export default function LandingPage() {
                   </div>
                   <div className="mt-3 flex items-baseline gap-1">
                     <span className="text-3xl font-bold tracking-tight tabular-nums">
-                      ${annual ? 239 : 299}
+                      ${annual ? growthPlan.annualPriceUsd : growthPlan.monthlyPriceUsd}
                     </span>
                     <span className="text-xs text-[#64748B]">/ month</span>
                   </div>

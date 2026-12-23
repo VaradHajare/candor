@@ -180,7 +180,11 @@ export default function EnterpriseSettingsPage() {
                       )}
                     </div>
                     <p className="mt-2 text-2xl font-bold text-[#0F172A] tabular-nums">
-                      {p.monthlyPriceUsd ? `$${p.monthlyPriceUsd}/mo` : "Custom"}
+                      {p.monthlyPriceUsd === null
+                        ? "Custom"
+                        : p.monthlyPriceUsd === 0
+                          ? "Free"
+                          : `$${p.monthlyPriceUsd}/mo`}
                     </p>
                     <ul className="mt-3 space-y-1.5 text-xs text-[#475569]">
                       {p.features.map((f) => (

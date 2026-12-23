@@ -12,8 +12,8 @@ export const PLANS: PlanDefinition[] = [
   {
     id: "STARTER",
     name: "Starter",
-    monthlyPriceUsd: 79,
-    annualPriceUsd: 63,
+    monthlyPriceUsd: 29,
+    annualPriceUsd: 23,
     monthlyCredits: 50,
     features: [
       "Up to 50 candidates / month",
@@ -25,8 +25,8 @@ export const PLANS: PlanDefinition[] = [
   {
     id: "GROWTH",
     name: "Growth",
-    monthlyPriceUsd: 299,
-    annualPriceUsd: 239,
+    monthlyPriceUsd: 99,
+    annualPriceUsd: 79,
     monthlyCredits: 250,
     recommended: true,
     features: [

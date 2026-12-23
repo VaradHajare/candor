@@ -4,6 +4,7 @@ import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CandorLogo } from "@/components/CandorLogo";
+import { PLANS } from "@/lib/billing";
 
 function SignupForm() {
   const router = useRouter();
@@ -103,9 +104,14 @@ function SignupForm() {
             onChange={(e) => setPlanTier(e.target.value)}
             className="mt-1 w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
           >
-            <option value="STARTER">Starter: $79/mo (50 candidates)</option>
-            <option value="GROWTH">Growth: $299/mo (250 candidates)</option>
-            <option value="ENTERPRISE">Enterprise: Custom (2,500+ credits)</option>
+            {PLANS.map((plan) => (
+              <option key={plan.id} value={plan.id}>
+                {plan.name}:{" "}
+                {plan.monthlyPriceUsd === null
+                  ? `Custom (${plan.monthlyCredits.toLocaleString()}+ credits)`
+                  : `$${plan.monthlyPriceUsd}/mo (${plan.monthlyCredits} candidates)`}
+              </option>
+            ))}
           </select>
         </div>
 
